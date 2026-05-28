@@ -104,12 +104,9 @@ public class SerialManager {
     public void enviar(String comando) {
 
         try {
-
-            byte[] data = new byte[]{
-                    '2','2','2','2','2','2','2','2',
-                    0x0D, // CR
-                    0x0A  // LF
-            };
+            //trasformei o comando em bytes ,pois o 22222222 em bytes são outros carcteres
+            comando.getBytes(StandardCharsets.UTF_8);
+            byte[] data = comando.getBytes(StandardCharsets.UTF_8);
 
             serialPort.write(data, 1000);
 
